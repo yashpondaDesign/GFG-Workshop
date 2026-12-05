@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#526273"/></marker></defs>
+<rect width="1200" height="800" fill="#f6f8fb"/>
+<text x="35" y="42" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#15283c">ShopLedger architecture</text>
+<text x="35" y="68" font-family="Arial,sans-serif" font-size="14" fill="#526273">HTTP app, JSON file store, checkout path numbered 1–7</text>
+<g font-family="Arial,sans-serif" fill="#17324d">
+<rect x="35" y="110" width="240" height="125" rx="12" fill="#e5f1ff" stroke="#4981bd" stroke-width="2"/>
+<text x="55" y="140" font-size="18" font-weight="700">Browser UI · public/</text><text x="55" y="166" font-size="14">index.html · js/app.js · css/</text><text x="55" y="190" font-size="14">POS, order register, Khata, audit</text><text x="55" y="215" font-size="14">app.js: updateCartPreview(), place</text>
+<rect x="330" y="110" width="260" height="125" rx="12" fill="#e9eef5" stroke="#60758a" stroke-width="2"/>
+<text x="350" y="140" font-size="18" font-weight="700">server.js · Express app</text><text x="350" y="166" font-size="14">static UI + JSON parser</text><text x="350" y="190" font-size="14">mounts 4 routers at /api</text><text x="350" y="215" font-size="14">GET /orders/:id/invoice</text>
+<rect x="645" y="90" width="240" height="78" rx="10" fill="#fff" stroke="#74869a"/>
+<text x="665" y="120" font-size="16" font-weight="700">config.js</text><text x="665" y="145" font-size="13">port · shop · GST slabs · coupons</text>
+<rect x="930" y="90" width="235" height="78" rx="10" fill="#fff" stroke="#74869a"/>
+<text x="950" y="120" font-size="16" font-weight="700">data/db.json</text><text x="950" y="145" font-size="13">products · orders · customers · audit</text>
+<rect x="330" y="280" width="260" height="280" rx="12" fill="#fff" stroke="#74869a" stroke-width="2"/>
+<text x="350" y="310" font-size="18" font-weight="700">routes/ · mounted /api</text><text x="350" y="345" font-size="14">products.js · products, coupons</text><text x="350" y="378" font-size="14" font-weight="700" fill="#1670bc">orders.js · POST /orders</text><text x="350" y="411" font-size="14">customers.js · Khata settlement</text><text x="350" y="444" font-size="14">reports.js · dashboard, preview,</text><text x="350" y="464" font-size="14">GST reconciliation, admin export</text><text x="350" y="515" font-size="13" fill="#526273">Order route calls numbered flow →</text>
+<rect x="645" y="245" width="280" height="345" rx="12" fill="#f0f7ff" stroke="#6588ae" stroke-width="2"/>
+<text x="665" y="275" font-size="18" font-weight="700">lib/ · application modules</text><text x="665" y="310" font-size="14">store.js · read/write/audit</text><text x="665" y="337" font-size="14">inventory.js · find/check/reserve</text><text x="665" y="364" font-size="14">pricing.js · subtotal/computeTotals</text><text x="665" y="391" font-size="14">coupons.js · validate/discount</text><text x="665" y="418" font-size="14">tax.js · rate/slab/CGST+SGST</text><text x="665" y="445" font-size="14">ledger.js · customer/Khata debit</text><text x="665" y="472" font-size="14">orders.js · add/get/cancel/list</text><text x="665" y="499" font-size="14">reports.js · summary/reconciliation</text><text x="665" y="526" font-size="14">dates.js · today/date keys/fiscal year</text>
+<rect x="950" y="245" width="215" height="125" rx="12" fill="#fff0d9" stroke="#d38a1a" stroke-width="3"/>
+<text x="970" y="278" font-size="17" font-weight="700" fill="#7a4b00">lib/invoice.js</text><text x="970" y="305" font-size="14">computeInvoiceFigures()</text><text x="970" y="329" font-size="14">render() printable HTML</text><text x="970" y="353" font-size="13">ticket module · separate math</text>
+<rect x="950" y="405" width="215" height="85" rx="10" fill="#fff" stroke="#74869a"/>
+<text x="970" y="435" font-size="16" font-weight="700">Order saved</text><text x="970" y="460" font-size="13">JSON file write via store.js</text></g>
+<g fill="none" stroke="#526273" stroke-width="2.5" marker-end="url(#arrow)"><path d="M275 170 H320"/><path d="M590 190 C620 190 620 320 645 320"/><path d="M590 420 H635"/><path d="M925 335 H940"/><path d="M470 235 V270"/><path d="M885 130 H920"/></g>
+<g font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#1670bc"><rect x="35" y="610" width="1130" height="150" rx="12" fill="#fff" stroke="#c5d0dc"/><text x="55" y="640" font-size="17" fill="#17324d">Order placement flow · POST /api/orders</text><text x="55" y="674">1 UI post()</text><text x="225" y="674">2 orders route loads store.read()</text><text x="500" y="674">3 inventory.find/check()</text><text x="785" y="674">4 pricing.subtotal/computeTotals()</text><text x="55" y="713">5 coupons.validate() + tax.getRateForItem()</text><text x="400" y="713">6 ledger.chargeOrderToKhata() if Khata; inventory.reserve()</text><text x="850" y="713">7 orders.add() → appendAudit() → store.write()</text></g>
+<g font-family="Arial,sans-serif"><rect x="910" y="522" width="16" height="16" fill="#fff0d9" stroke="#d38a1a" stroke-width="2"/><text x="934" y="536" font-size="12" fill="#526273">ticket module</text></g>
+</svg>
